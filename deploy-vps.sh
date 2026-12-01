@@ -5,5 +5,6 @@ set -euo pipefail
 cd "$(dirname "$0")"
 git pull --ff-only
 npm ci
-npm run build
+# the build snapshots the home page with Playwright (scripts/prerender.cjs); without it the page ships empty of text
+NODE_PATH=/home/danny/tools/headless-browser/node_modules npm run build
 echo "✓ neuronoiser rebuilt → dist/"
