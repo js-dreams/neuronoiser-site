@@ -50,7 +50,9 @@ export function MusicPlayerProvider({ children }) {
         const currentTrack = tracks[currentTrackIndex]
         if (currentTrack && currentTrack.url) {
             const wasPlaying = !audio.paused && !audio.ended
-            audio.src = currentTrack.url
+            // Not in the build's snapshot (scripts/prerender.cjs): it has no audio, and an
+            // error state would be written into the page.
+            if (!window.__PRERENDER__) audio.src = currentTrack.url
             setTrackStatus(`Featured Track: ${currentTrack.name}`)
             setHasError(false)
             
