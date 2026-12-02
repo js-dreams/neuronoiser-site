@@ -10,18 +10,18 @@ describe('Footer', () => {
         <Footer />
       </MemoryRouter>
     )
-    expect(getByText(/2026 neuronoiser/i)).toBeInTheDocument()
+    expect(getByText(/2026 Danny Reiser/i)).toBeInTheDocument()
   })
 
-  it('renders contact link', () => {
+  it('links to dannyreiser.com, where Danny can be contacted', () => {
     const { getByText } = render(
       <MemoryRouter>
         <Footer />
       </MemoryRouter>
     )
-    const contactLink = getByText(/Contact \/ Press Inquiries/i)
+    const contactLink = getByText('dannyreiser.com')
     expect(contactLink).toBeInTheDocument()
-    expect(contactLink.closest('a')).toHaveAttribute('href', 'mailto:danny@neuronoiser.com')
+    expect(contactLink.closest('a')).toHaveAttribute('href', 'https://dannyreiser.com')
   })
 
   it('matches snapshot', () => {
